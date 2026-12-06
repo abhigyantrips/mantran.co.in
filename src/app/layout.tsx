@@ -48,7 +48,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className="scroll-smooth motion-reduce:scroll-auto">
       <head />
       <body
         className={`${fontSans.variable} ${fontSerif.variable} ${fontSans.className} isolate antialiased`}

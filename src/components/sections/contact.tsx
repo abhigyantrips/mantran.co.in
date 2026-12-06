@@ -27,7 +27,10 @@ const socialIcons = {
 
 export function ContactCTASection() {
   return (
-    <section className="bg-primary relative overflow-hidden py-24 md:py-32">
+    <section
+      id="contact"
+      className="bg-primary relative scroll-mt-20 overflow-hidden py-24 md:py-32"
+    >
       {/* Organic leaf decorations */}
       <LeafDecoration1
         position="top-right"
@@ -122,7 +125,8 @@ export function ContactCTASection() {
         <div className="border-primary-foreground/20 mt-16 border-t pt-8">
           <blockquote className="text-primary-foreground/90 italic">
             <p className="mb-2 text-lg">
-              &ldquo;The journey of a thousand miles begins with one step.&rdquo;
+              &ldquo;The journey of a thousand miles begins with one
+              step.&rdquo;
             </p>
             <cite className="text-primary-foreground/70 text-sm">
               — Lao Tzu

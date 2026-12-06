@@ -53,7 +53,7 @@ export const siteConfig = {
     },
     {
       name: 'Services',
-      href: '/services',
+      href: '/#services',
     },
     {
       name: 'Career Counseling (EduMilestones)',

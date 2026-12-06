@@ -14,7 +14,7 @@ export const homeConfig = {
     cta: {
       primary: {
         text: 'Our Services',
-        link: '/services',
+        link: '/#services',
       },
       secondary: {
         text: 'Get In Touch',
