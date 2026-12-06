@@ -3,6 +3,8 @@ import { Mail, Phone } from 'lucide-react';
 
 import Link from 'next/link';
 
+import { cn } from '@/lib/utils';
+
 import {
   FacebookIcon,
   InstagramIcon,
@@ -10,7 +12,7 @@ import {
   TwitterIcon,
   WhatsAppIcon,
 } from '@/components/brand-icons';
-import { Button } from '@/components/ui/button';
+import { buttonVariants } from '@/components/ui/button';
 import {
   LeafDecoration1,
   LeafDecoration2,
@@ -27,8 +29,16 @@ export function ContactCTASection() {
   return (
     <section className="bg-primary relative overflow-hidden py-24 md:py-32">
       {/* Organic leaf decorations */}
-      <LeafDecoration1 position="top-right" opacity={0.08} />
-      <LeafDecoration2 position="bottom-left" opacity={0.06} />
+      <LeafDecoration1
+        position="top-right"
+        className="text-primary-foreground"
+        opacity={0.14}
+      />
+      <LeafDecoration2
+        position="bottom-left"
+        className="text-primary-foreground"
+        opacity={0.12}
+      />
 
       <div className="relative z-10 container mx-auto px-4 text-center">
         {/* Main CTA Text */}
@@ -45,40 +55,37 @@ export function ContactCTASection() {
         {/* CTA Buttons */}
         <div className="flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
           {/* WhatsApp Primary Button */}
-          <Button
-            asChild
-            className="bg-primary-foreground text-primary hover:bg-primary-foreground/90 min-w-[200px] !px-4 py-6 text-lg font-semibold shadow-lg transition-all duration-200 hover:scale-105"
+          <Link
+            href={siteConfig.contact.whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={cn(
+              buttonVariants(),
+              'bg-primary-foreground text-primary hover:bg-primary-foreground/90 min-w-[200px] !px-4 py-6 text-lg font-semibold shadow-lg transition-all duration-200 hover:scale-105'
+            )}
           >
-            <Link
-              href={siteConfig.contact.whatsapp}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <WhatsAppIcon className="mr-2 size-5" fill="currentColor" />
-              Contact on WhatsApp
-            </Link>
-          </Button>
+            <WhatsAppIcon className="mr-2 size-5" fill="currentColor" />
+            Contact on WhatsApp
+          </Link>
 
           {/* Social Media Icons */}
           <div className="flex items-center gap-3">
             {siteConfig.socials.map((social) => {
               const Icon = socialIcons[social.icon];
               return (
-                <Button
-                  asChild
+                <Link
                   key={social.name}
-                  size="icon"
-                  className="bg-primary-foreground text-primary hover:bg-primary-foreground/90 size-12 rounded-full shadow-lg transition-all duration-200 hover:scale-110"
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Follow us on ${social.name}`}
+                  className={cn(
+                    buttonVariants({ size: 'icon' }),
+                    'bg-primary-foreground text-primary hover:bg-primary-foreground/90 size-12 rounded-full shadow-lg transition-all duration-200 hover:scale-110'
+                  )}
                 >
-                  <Link
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Follow us on ${social.name}`}
-                  >
-                    <Icon className="size-5" />
-                  </Link>
-                </Button>
+                  <Icon className="size-5" />
+                </Link>
               );
             })}
           </div>
@@ -115,7 +122,7 @@ export function ContactCTASection() {
         <div className="border-primary-foreground/20 mt-16 border-t pt-8">
           <blockquote className="text-primary-foreground/90 italic">
             <p className="mb-2 text-lg">
-              "The journey of a thousand miles begins with one step."
+              &ldquo;The journey of a thousand miles begins with one step.&rdquo;
             </p>
             <cite className="text-primary-foreground/70 text-sm">
               — Lao Tzu

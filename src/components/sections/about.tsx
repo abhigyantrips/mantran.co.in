@@ -9,8 +9,8 @@ export function AboutSection() {
   return (
     <section className="bg-background relative overflow-hidden py-16 md:py-24">
       {/* Leaf decorations */}
-      <LeafDecoration1 position="top-right" opacity={0.06} />
-      <LeafDecoration2 position="bottom-left" opacity={0.04} />
+      <LeafDecoration1 position="top-right" opacity={0.09} />
+      <LeafDecoration2 position="bottom-left" opacity={0.08} />
 
       <div className="relative z-10 container mx-auto px-4">
         <div className="grid items-center gap-12 md:grid-cols-2 md:gap-16">
@@ -36,7 +36,7 @@ export function AboutSection() {
               <p>
                 After serving her country with honor, she transitioned her
                 leadership skills and deep understanding of human resilience
-                into helping individuals navigate life's challenges. Her
+                into helping individuals navigate life&apos;s challenges. Her
                 approach combines evidence-based therapeutic techniques with the
                 practical wisdom gained from years of supporting people through
                 difficult transitions.

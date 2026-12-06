@@ -19,11 +19,10 @@ import {
   WhatsAppIcon,
 } from '@/components/brand-icons';
 import { MobileNav } from '@/components/mobile-nav';
-import { Button } from '@/components/ui/button';
+import { buttonVariants } from '@/components/ui/button';
 import {
   Tooltip,
   TooltipContent,
-  TooltipProvider,
   TooltipTrigger,
 } from '@/components/ui/tooltip';
 
@@ -77,29 +76,27 @@ function ContactBar({ className }: { className?: string }) {
 
         {/* Mobile: Only call/email buttons */}
         <div className="flex w-full items-center justify-center gap-2 sm:hidden">
-          <Button
-            asChild
-            size="sm"
-            variant="ghost"
-            className="h-6 px-2 text-xs text-white hover:bg-white/20 hover:text-white"
+          <Link
+            href={`tel:${siteConfig.contact.phone}`}
+            className={cn(
+              buttonVariants({ size: 'sm', variant: 'ghost' }),
+              'h-6 px-2 text-xs text-white hover:bg-white/20 hover:text-white'
+            )}
           >
-            <Link href={`tel:${siteConfig.contact.phone}`}>
-              <Phone className="mr-1 h-3 w-3" />
-              Call Us
-            </Link>
-          </Button>
+            <Phone className="mr-1 h-3 w-3" />
+            Call Us
+          </Link>
           <div className="h-4 w-px bg-white/30" />
-          <Button
-            asChild
-            size="sm"
-            variant="ghost"
-            className="h-6 px-2 text-xs text-white hover:bg-white/20 hover:text-white"
+          <Link
+            href={`mailto:${siteConfig.contact.email}`}
+            className={cn(
+              buttonVariants({ size: 'sm', variant: 'ghost' }),
+              'h-6 px-2 text-xs text-white hover:bg-white/20 hover:text-white'
+            )}
           >
-            <Link href={`mailto:${siteConfig.contact.email}`}>
-              <Mail className="mr-1 h-3 w-3" />
-              Email Us
-            </Link>
-          </Button>
+            <Mail className="mr-1 h-3 w-3" />
+            Email Us
+          </Link>
         </div>
       </div>
     </div>
@@ -121,43 +118,47 @@ function HeaderContent({ className }: { className?: string }) {
               />
             </div>
             <div className="bg-border ml-2 h-12 w-px" />
-            <TooltipProvider>
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <div className="relative h-12 w-16 md:h-16 md:w-24">
-                    <Image
-                      src="/rci.jpg"
-                      alt="Logo of Rehabilitation Council of India"
-                      fill
-                      className="object-contain"
-                      sizes="(max-width: 768px) 64px, 96px"
-                    />
-                  </div>
-                </TooltipTrigger>
-                <TooltipContent>
-                  <p>Rehabilitation Council of India</p>
-                </TooltipContent>
-              </Tooltip>
-            </TooltipProvider>
+            <Tooltip>
+              <TooltipTrigger
+                render={<div className="relative h-12 w-16 md:h-16 md:w-24" />}
+              >
+                <Image
+                  src="/rci.jpg"
+                  alt="Logo of Rehabilitation Council of India"
+                  fill
+                  className="object-contain"
+                  sizes="(max-width: 768px) 64px, 96px"
+                />
+              </TooltipTrigger>
+              <TooltipContent>
+                <p>Rehabilitation Council of India</p>
+              </TooltipContent>
+            </Tooltip>
           </div>
 
           {/* Desktop Navigation */}
           <nav className="hidden items-center md:flex">
             {siteConfig.links.map((link) => (
-              <Button asChild key={link.name} className="mr-2" variant="ghost">
-                <Link href={link.href}>{link.name}</Link>
-              </Button>
-            ))}
-            <Button asChild className="bg-green-600 hover:bg-green-700">
               <Link
-                href={siteConfig.contact.whatsapp}
-                target="_blank"
-                rel="noopener noreferrer"
+                key={link.name}
+                href={link.href}
+                className={cn(buttonVariants({ variant: 'ghost' }), 'mr-2')}
               >
-                <WhatsAppIcon fill="white" className="size-5" />
-                Contact Us
+                {link.name}
               </Link>
-            </Button>
+            ))}
+            <Link
+              href={siteConfig.contact.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={cn(
+                buttonVariants(),
+                'bg-green-600 hover:bg-green-700'
+              )}
+            >
+              <WhatsAppIcon fill="white" className="size-5" />
+              Contact Us
+            </Link>
           </nav>
 
           {/* Mobile Menu */}

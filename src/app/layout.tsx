@@ -6,6 +6,7 @@ import { fontSans, fontSerif } from '@/lib/fonts';
 
 import { SiteHeader } from '@/components/site-header';
 import { TailwindIndicator } from '@/components/tailwind-indicator';
+import { TooltipProvider } from '@/components/ui/tooltip';
 
 import '@/styles/globals.css';
 
@@ -50,11 +51,13 @@ export default function RootLayout({
     <html lang="en">
       <head />
       <body
-        className={`${fontSans.variable} ${fontSerif.variable} ${fontSans.className} antialiased`}
+        className={`${fontSans.variable} ${fontSerif.variable} ${fontSans.className} isolate antialiased`}
       >
-        <SiteHeader />
-        <main>{children}</main>
-        <TailwindIndicator />
+        <TooltipProvider>
+          <SiteHeader />
+          <main>{children}</main>
+          <TailwindIndicator />
+        </TooltipProvider>
       </body>
     </html>
   );

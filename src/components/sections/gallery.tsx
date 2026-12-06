@@ -9,8 +9,6 @@ import Image from 'next/image';
 
 import { cn } from '@/lib/utils';
 
-import { Button } from '@/components/ui/button';
-
 interface ThumbnailProps {
   image: GalleryImage;
   isActive: boolean;

@@ -9,8 +9,10 @@ import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 
+import { cn } from '@/lib/utils';
+
 import { WhatsAppIcon } from '@/components/brand-icons';
-import { Button } from '@/components/ui/button';
+import { buttonVariants } from '@/components/ui/button';
 
 export function HeroSection() {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -57,40 +59,37 @@ export function HeroSection() {
             {homeConfig.hero.description}
           </p>
           <div className="hidden flex-row justify-center gap-4 md:flex">
-            <Button
-              asChild
-              size="lg"
-              className="text-lg font-semibold transition-all duration-200 hover:scale-105"
-            >
-              <Link href={homeConfig.hero.cta.primary.link}>
-                {homeConfig.hero.cta.primary.text}
-              </Link>
-            </Button>
-            <Button
-              asChild
-              size="lg"
-              variant="outline"
-              className="border-white bg-transparent text-lg font-semibold text-white transition-all duration-200 hover:scale-105 hover:bg-white hover:text-black"
-            >
-              <Link href={homeConfig.hero.cta.secondary.link}>
-                {homeConfig.hero.cta.secondary.text}
-              </Link>
-            </Button>
-          </div>
-          <Button
-            asChild
-            size="lg"
-            className="mb-24 bg-green-700 hover:bg-green-900 md:hidden"
-          >
             <Link
-              href={siteConfig.contact.whatsapp}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={homeConfig.hero.cta.primary.link}
+              className={cn(
+                buttonVariants({ size: 'lg' }),
+                'text-lg font-semibold transition-all duration-200 hover:scale-105'
+              )}
             >
-              <WhatsAppIcon fill="white" className="size-5" />
-              Contact Us
+              {homeConfig.hero.cta.primary.text}
             </Link>
-          </Button>
+            <Link
+              href={homeConfig.hero.cta.secondary.link}
+              className={cn(
+                buttonVariants({ size: 'lg', variant: 'outline' }),
+                'border-white bg-transparent text-lg font-semibold text-white transition-all duration-200 hover:scale-105 hover:bg-white hover:text-black'
+              )}
+            >
+              {homeConfig.hero.cta.secondary.text}
+            </Link>
+          </div>
+          <Link
+            href={siteConfig.contact.whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={cn(
+              buttonVariants({ size: 'lg' }),
+              'mb-24 bg-green-700 hover:bg-green-900 md:hidden'
+            )}
+          >
+            <WhatsAppIcon fill="white" className="size-5" />
+            Contact Us
+          </Link>
         </div>
       </div>
 

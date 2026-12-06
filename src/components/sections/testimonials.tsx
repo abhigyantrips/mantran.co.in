@@ -1,7 +1,7 @@
 'use client';
 
 import { type Testimonial, testimonialsConfig } from '@/config/testimonials';
-import { ChevronLeft, ChevronRight, Star, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Star } from 'lucide-react';
 
 import { useEffect, useState } from 'react';
 
@@ -86,7 +86,7 @@ const TestimonialCard: React.FC<TestimonialCardProps> = ({
             isCenter ? 'text-primary-foreground' : 'text-foreground'
           )}
         >
-          "{testimonial.excerpt}"
+          &ldquo;{testimonial.excerpt}&rdquo;
         </p>
       </div>
 
@@ -146,7 +146,7 @@ const TestimonialModal: React.FC<TestimonialModalProps> = ({
   if (!testimonial) return null;
 
   return (
-    <Dialog open={open} onOpenChange={onClose}>
+    <Dialog open={open} onOpenChange={(isOpen) => !isOpen && onClose()}>
       <DialogContent className="h-screen max-h-none max-w-screen overflow-y-auto rounded-none md:h-auto md:max-w-2xl md:rounded-lg">
         <DialogHeader>
           <DialogTitle className="mb-2 text-xl font-semibold">
@@ -171,7 +171,7 @@ const TestimonialModal: React.FC<TestimonialModalProps> = ({
 
         <div className="mt-6">
           <blockquote className="border-primary border-l-4 pl-4 text-lg leading-relaxed italic">
-            "{testimonial.fullTestimonial}"
+            &ldquo;{testimonial.fullTestimonial}&rdquo;
           </blockquote>
         </div>
 

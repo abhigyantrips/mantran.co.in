@@ -19,7 +19,6 @@ export function useCounter({
 
   useEffect(() => {
     if (!trigger) {
-      setCount(start);
       return;
     }
 
@@ -52,5 +51,5 @@ export function useCounter({
     };
   }, [trigger, end, start, duration]);
 
-  return count;
+  return trigger ? count : start;
 }

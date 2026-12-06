@@ -8,6 +8,8 @@ import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 
+import { cn } from '@/lib/utils';
+
 import {
   FacebookIcon,
   InstagramIcon,
@@ -23,7 +25,7 @@ import {
   SheetTrigger,
 } from '@/components/ui/sheet';
 
-import { Button } from './ui/button';
+import { Button, buttonVariants } from './ui/button';
 
 const socialIcons = {
   facebook: FacebookIcon,
@@ -37,11 +39,9 @@ export function MobileNav() {
 
   return (
     <Sheet open={isOpen} onOpenChange={setIsOpen}>
-      <SheetTrigger asChild>
-        <Button size="icon" className="mx-4 md:hidden">
-          <Menu className="h-6 w-6" />
-          <span className="sr-only">Toggle menu</span>
-        </Button>
+      <SheetTrigger render={<Button size="icon" className="mx-4 md:hidden" />}>
+        <Menu className="h-6 w-6" />
+        <span className="sr-only">Toggle menu</span>
       </SheetTrigger>
       <SheetContent side="right" className="flex flex-col">
         <SheetHeader>
@@ -59,15 +59,17 @@ export function MobileNav() {
         {/* Navigation Links */}
         <nav className="flex flex-1 flex-col space-y-2">
           {siteConfig.links.map((link) => (
-            <Button
-              asChild
+            <Link
               key={link.name}
-              variant="ghost"
-              className="justify-start"
+              href={link.href}
+              className={cn(
+                buttonVariants({ variant: 'ghost' }),
+                'justify-start'
+              )}
               onClick={() => setIsOpen(false)}
             >
-              <Link href={link.href}>{link.name}</Link>
-            </Button>
+              {link.name}
+            </Link>
           ))}
         </nav>
 
@@ -77,37 +79,33 @@ export function MobileNav() {
             {siteConfig.socials.map((social) => {
               const Icon = socialIcons[social.icon];
               return (
-                <Button
-                  asChild
+                <Link
                   key={social.name}
-                  className="rounded-full"
-                  size="icon"
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={cn(
+                    buttonVariants({ size: 'icon' }),
+                    'rounded-full'
+                  )}
                   onClick={() => setIsOpen(false)}
                 >
-                  <Link
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <Icon />
-                  </Link>
-                </Button>
+                  <Icon />
+                </Link>
               );
             })}
-            <Button
-              asChild
-              className="bg-green-700 hover:bg-green-900"
-              size="icon"
+            <Link
+              href={siteConfig.contact.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={cn(
+                buttonVariants({ size: 'icon' }),
+                'bg-green-700 hover:bg-green-900'
+              )}
               onClick={() => setIsOpen(false)}
             >
-              <Link
-                href={siteConfig.contact.whatsapp}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <WhatsAppIcon fill="white" className="size-5" />
-              </Link>
-            </Button>
+              <WhatsAppIcon fill="white" className="size-5" />
+            </Link>
           </div>
         </div>
       </SheetContent>

@@ -1,7 +1,17 @@
 'use client';
 
 import { type Service, servicesConfig } from '@/config/services';
-import * as Icons from 'lucide-react';
+import {
+  Briefcase,
+  GraduationCap,
+  Heart,
+  House,
+  type LucideIcon,
+  Shield,
+  User,
+  Users,
+  Zap,
+} from 'lucide-react';
 
 import { useEffect, useRef, useState } from 'react';
 
@@ -10,7 +20,19 @@ import Link from 'next/link';
 
 import { cn } from '@/lib/utils';
 
-import { Button } from '@/components/ui/button';
+import { buttonVariants } from '@/components/ui/button';
+
+const serviceIcons: Record<string, LucideIcon> = {
+  User,
+  Heart,
+  Briefcase,
+  Shield,
+  Users,
+  Home: House,
+  House,
+  Zap,
+  GraduationCap,
+};
 
 interface ServiceCardProps {
   service: Service;
@@ -25,10 +47,7 @@ const ServiceCard: React.FC<ServiceCardProps> = ({
   progress,
   onClick,
 }) => {
-  // Get the icon component dynamically
-  const IconComponent = Icons[
-    service.icon as keyof typeof Icons
-  ] as React.ComponentType<{ className?: string }>;
+  const IconComponent = serviceIcons[service.icon] ?? User;
 
   return (
     <div
@@ -140,10 +159,7 @@ export function ServicesSection() {
     setProgress(0);
   };
 
-  // Get the icon component for mobile display
-  const ActiveIconComponent = Icons[
-    activeService.icon as keyof typeof Icons
-  ] as React.ComponentType<{ className?: string }>;
+  const ActiveIconComponent = serviceIcons[activeService.icon] ?? User;
 
   return (
     <section className="bg-background py-16 md:py-24">
@@ -213,26 +229,24 @@ export function ServicesSection() {
                 {/* CTA Button Overlay */}
                 {activeService.ctaText && (
                   <div className="absolute right-4 bottom-4">
-                    <Button
-                      asChild
+                    <Link
+                      href={activeService.ctaLink || '/contact'}
+                      target={
+                        activeService.hasExternalAction ? '_blank' : undefined
+                      }
+                      rel={
+                        activeService.hasExternalAction
+                          ? 'noopener noreferrer'
+                          : undefined
+                      }
                       style={{ backgroundColor: activeService.themeColor }}
-                      className="text-white shadow-lg hover:opacity-90"
-                      size="sm"
+                      className={cn(
+                        buttonVariants({ size: 'sm' }),
+                        'text-white shadow-lg hover:opacity-90'
+                      )}
                     >
-                      <Link
-                        href={activeService.ctaLink || '/contact'}
-                        target={
-                          activeService.hasExternalAction ? '_blank' : undefined
-                        }
-                        rel={
-                          activeService.hasExternalAction
-                            ? 'noopener noreferrer'
-                            : undefined
-                        }
-                      >
-                        {activeService.ctaText}
-                      </Link>
-                    </Button>
+                      {activeService.ctaText}
+                    </Link>
                   </div>
                 )}
               </div>
@@ -309,34 +323,33 @@ export function ServicesSection() {
 
           {/* CTA Button - Centered */}
           {activeService.ctaText && (
-            <Button
-              asChild
+            <Link
+              href={activeService.ctaLink || '/contact'}
+              target={activeService.hasExternalAction ? '_blank' : undefined}
+              rel={
+                activeService.hasExternalAction
+                  ? 'noopener noreferrer'
+                  : undefined
+              }
               style={{ backgroundColor: activeService.themeColor }}
-              className="text-white shadow-lg hover:opacity-90"
-              size="lg"
+              className={cn(
+                buttonVariants({ size: 'lg' }),
+                'text-white shadow-lg hover:opacity-90'
+              )}
             >
-              <Link
-                href={activeService.ctaLink || '/contact'}
-                target={activeService.hasExternalAction ? '_blank' : undefined}
-                rel={
-                  activeService.hasExternalAction
-                    ? 'noopener noreferrer'
-                    : undefined
-                }
-              >
-                {activeService.ctaText}
-              </Link>
-            </Button>
+              {activeService.ctaText}
+            </Link>
           )}
         </div>
 
         {/* View All Services CTA */}
         <div className="text-center">
-          <Button asChild variant="outline" size="lg">
-            <Link href={servicesConfig.cta.link}>
-              {servicesConfig.cta.text}
-            </Link>
-          </Button>
+          <Link
+            href={servicesConfig.cta.link}
+            className={buttonVariants({ variant: 'outline', size: 'lg' })}
+          >
+            {servicesConfig.cta.text}
+          </Link>
         </div>
       </div>
     </section>
