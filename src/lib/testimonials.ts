@@ -5,6 +5,7 @@ export interface TestimonialItem {
   name: string;
   role: string;
   context?: string;
+  category?: string;
   quote: string;
   excerpt?: string;
   rating?: number;
@@ -31,6 +32,7 @@ export function getTestimonials(): TestimonialItem[] {
     name: testimonial.name,
     role: testimonial.role,
     context: testimonial.context,
+    category: testimonial.category,
     quote: testimonial.quote,
     excerpt: testimonial.excerpt,
     rating: testimonial.rating,

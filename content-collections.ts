@@ -42,6 +42,7 @@ const testimonials = defineCollection({
     name: z.string().default('Anonymous'),
     role: z.string(),
     context: z.string().optional(),
+    category: z.string().optional(),
     quote: z.string(),
     excerpt: z.string().optional(),
     rating: z.number().int().min(1).max(5).optional(),

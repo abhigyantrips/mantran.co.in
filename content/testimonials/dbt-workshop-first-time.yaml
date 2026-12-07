@@ -1,6 +1,7 @@
 name: Anonymous
 role: Workshop Participant
 context: DBT Workshop
-order: 2
+category: Workshops
+order: 7
 quote: |-
   This was my first time learning DBT; before this, it was just briefly mentioned and not really explored in depth, so I'm glad that it happened with you, for you are so well-versed in DBT, which could be seen from the way you taught us. You were able to cover a lot of content in a day without compromising on its quality; hence, it was really informative, engaging, and we learnt a lot to take back with us for sure! Thank you for conducting the workshop!!

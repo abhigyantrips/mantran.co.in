@@ -1,7 +1,8 @@
 name: Anonymous
 role: Counseling Client
 context: Individual Counseling
-order: 9
+category: Counseling
+order: 5
 quote: |-
   Hi Pratiksha ma'am.
   I wished to tell you this today.

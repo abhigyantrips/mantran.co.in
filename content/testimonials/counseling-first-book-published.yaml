@@ -1,7 +1,8 @@
 name: Anonymous
 role: Counseling Client
 context: Individual Counseling
-order: 7
+category: Counseling
+order: 1
 quote: |-
   Hi ma'am.
   I hope you are doing well!
