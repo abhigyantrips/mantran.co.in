@@ -7,7 +7,10 @@ import {
 
 export function AboutSection() {
   return (
-    <section className="bg-background relative overflow-hidden py-16 md:py-24">
+    <section
+      id="about"
+      className="bg-background relative scroll-mt-20 overflow-hidden py-16 md:py-24"
+    >
       {/* Leaf decorations */}
       <LeafDecoration1 position="top-right" opacity={0.09} />
       <LeafDecoration2 position="bottom-left" opacity={0.08} />
@@ -62,7 +65,7 @@ export function AboutSection() {
           </div>
 
           {/* Image */}
-          <div className="relative order-first md:order-none">
+          <div className="relative isolate order-first md:order-none">
             <div className="relative overflow-hidden rounded-2xl shadow-2xl">
               <div className="bg-muted aspect-[4/5] md:aspect-[5/4]">
                 <Image
@@ -73,11 +76,17 @@ export function AboutSection() {
                   sizes="(max-width: 768px) 100vw, 50vw"
                 />
               </div>
-
-              {/* Decorative accent */}
-              <div className="bg-primary/10 absolute -right-6 -bottom-6 -z-10 h-24 w-24 rounded-full"></div>
-              <div className="bg-primary/20 absolute -top-6 -left-6 -z-10 h-16 w-16 rounded-full"></div>
             </div>
+
+            {/* Decorative accents */}
+            <div
+              aria-hidden="true"
+              className="bg-primary/10 pointer-events-none absolute -right-6 -bottom-6 -z-10 h-24 w-24 rounded-full"
+            />
+            <div
+              aria-hidden="true"
+              className="bg-primary/20 pointer-events-none absolute -top-6 -left-6 -z-10 h-16 w-16 rounded-full"
+            />
           </div>
         </div>
       </div>

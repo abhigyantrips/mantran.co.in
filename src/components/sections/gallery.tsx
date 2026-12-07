@@ -150,7 +150,10 @@ export function GallerySection() {
   };
 
   return (
-    <section className="bg-background py-16 md:py-24">
+    <section
+      id="gallery"
+      className="bg-background scroll-mt-20 py-16 md:py-24"
+    >
       <div className="container mx-auto px-4">
         {/* Section Header */}
         <div className="mb-12 text-center">

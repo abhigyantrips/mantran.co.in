@@ -62,6 +62,8 @@ export function MobileNav() {
             <Link
               key={link.name}
               href={link.href}
+              target={link.external ? '_blank' : undefined}
+              rel={link.external ? 'noopener noreferrer' : undefined}
               className={cn(
                 buttonVariants({ variant: 'ghost' }),
                 'justify-start'
@@ -100,7 +102,7 @@ export function MobileNav() {
               rel="noopener noreferrer"
               className={cn(
                 buttonVariants({ size: 'icon' }),
-                'bg-green-700 hover:bg-green-900'
+                'bg-primary text-primary-foreground hover:bg-primary/90'
               )}
               onClick={() => setIsOpen(false)}
             >

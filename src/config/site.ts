@@ -49,7 +49,7 @@ export const siteConfig = {
     },
     {
       name: 'Who We Are',
-      href: '/about',
+      href: '/#about',
     },
     {
       name: 'Services',

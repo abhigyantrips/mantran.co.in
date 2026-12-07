@@ -37,7 +37,7 @@ function ContactBar({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        'bg-green-600 px-2 py-1 text-sm text-white md:px-4 md:py-2',
+        'bg-primary px-2 py-1 text-sm text-white md:px-4 md:py-2',
         className
       )}
     >
@@ -142,6 +142,8 @@ function HeaderContent({ className }: { className?: string }) {
               <Link
                 key={link.name}
                 href={link.href}
+                target={link.external ? '_blank' : undefined}
+                rel={link.external ? 'noopener noreferrer' : undefined}
                 className={cn(buttonVariants({ variant: 'ghost' }), 'mr-2')}
               >
                 {link.name}
@@ -153,7 +155,7 @@ function HeaderContent({ className }: { className?: string }) {
               rel="noopener noreferrer"
               className={cn(
                 buttonVariants(),
-                'bg-green-600 hover:bg-green-700'
+                'bg-primary text-primary-foreground hover:bg-primary/90'
               )}
             >
               <WhatsAppIcon fill="white" className="size-5" />

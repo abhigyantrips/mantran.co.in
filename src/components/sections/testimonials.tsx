@@ -242,7 +242,7 @@ export function TestimonialsSection() {
   }, []);
 
   return (
-    <section className="bg-muted/30 py-16">
+    <section id="testimonials" className="bg-muted/30 scroll-mt-20 py-16">
       <div className="mx-auto">
         {/* Section Header */}
         <div className="mb-8 text-center md:mb-12">

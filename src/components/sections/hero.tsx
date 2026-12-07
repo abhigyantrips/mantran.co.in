@@ -84,10 +84,10 @@ export function HeroSection() {
             rel="noopener noreferrer"
             className={cn(
               buttonVariants({ size: 'lg' }),
-              'mb-24 bg-green-700 hover:bg-green-900 md:hidden'
+              'bg-primary text-primary-foreground hover:bg-primary/90 mb-24 md:hidden'
             )}
           >
-            <WhatsAppIcon fill="white" className="size-5" />
+            <WhatsAppIcon fill="currentColor" className="size-5" />
             Contact Us
           </Link>
         </div>

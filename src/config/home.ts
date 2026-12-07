@@ -18,7 +18,7 @@ export const homeConfig = {
       },
       secondary: {
         text: 'Get In Touch',
-        link: '/contact',
+        link: '/#contact',
       },
     },
     backgrounds: [
@@ -46,7 +46,7 @@ export const homeConfig = {
       'Mantran Counseling Services is a counseling center in Delhi NCR, India. We provide counseling services for individuals, couples, and families.',
     cta: {
       text: 'Learn More',
-      link: '/about',
+      link: '/#about',
     },
   },
 };
