@@ -109,14 +109,18 @@ function HeaderContent({ className }: { className?: string }) {
       <div className="container mx-auto">
         <div className="flex h-20 items-center justify-between">
           <div className="flex items-center gap-2">
-            <div className="relative h-12 w-40 md:h-16 md:w-42">
+            <Link
+              href="/"
+              aria-label="Mantran Counseling Services Home"
+              className="relative block h-12 w-40 md:h-16 md:w-42"
+            >
               <Image
                 src="/logo.svg"
                 alt="Mantran Logo"
                 fill
                 className="object-contain"
               />
-            </div>
+            </Link>
             <div className="bg-border ml-2 h-12 w-px" />
             <Tooltip>
               <TooltipTrigger
@@ -199,7 +203,7 @@ export function SiteHeader() {
   }
 
   return (
-    <header className="w-full">
+    <header className="sticky top-0 z-40 w-full">
       <ContactBar
         className={cn(
           'transition-all duration-300',

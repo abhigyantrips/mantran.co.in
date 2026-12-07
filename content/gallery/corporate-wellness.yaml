@@ -1,0 +1,18 @@
+title: Corporate Wellness
+date: '2024-11-15'
+category: Corporate Workshop
+location: Delhi NCR
+description: >-
+  Interactive workshops and seminars promoting workplace mental well-being,
+  stress management, and psychological safety for corporate teams.
+order: 2
+photos:
+  - id: corporate-wellness-1
+    src: /gallery/2.jpg
+    alt: Corporate workshop on mental health awareness
+    title: Corporate Wellness
+    caption: >-
+      Conducting workshops to promote mental well-being in corporate
+      environments.
+    featured: true
+    featuredOrder: 2

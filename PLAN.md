@@ -13,7 +13,7 @@ Mantran is a clinical psychology and career counseling practice led by **Capt. P
 
 ---
 
-## Phase 1: Foundation Fixes (Typography, Header, Routing, Visual Bugs)
+## Phase 1: Foundation Fixes (Typography, Routing, Visual Bugs)
 
 ### 1.1 Fix `STIX_Two_Text` Serif Font Loading
 - **Problem:** `src/lib/fonts.ts` loads `STIX_Two_Text` into `--font-serif` (only `weight: '400'`), but `src/styles/globals.css` never maps `--font-serif: var(--font-serif);` in `@theme inline`. Every `font-serif` heading currently falls back to system Georgia/Times and faux-bolds.
@@ -21,20 +21,13 @@ Mantran is a clinical psychology and career counseling practice led by **Capt. P
   - In `src/lib/fonts.ts`, load weights `['400', '600', '700']` for `STIX_Two_Text` (and `'300' | '400' | '700'` for `Lato` if needed).
   - In `src/styles/globals.css`, add `--font-serif: var(--font-serif);` inside `@theme inline`.
 
-### 1.2 Consolidate `HomeHeader` & `SiteHeader`
-- **Problem:** `src/components/home-header.tsx` and `src/components/site-header.tsx` duplicate the contact bar and nav markup and use three inconsistent greens (`bg-primary`, `bg-green-600`, `bg-green-700`).
-- **Changes:**
-  - Merge into a single responsive header that sits transparently over the hero at scroll `y = 0` and transitions to a solid surface on scroll.
-  - Standardize CTA and top bar accents on design tokens (`bg-primary` / `hover:bg-primary/90`).
-  - Keep the RCI credential logo + Base UI `Tooltip` cleanly integrated.
-
-### 1.3 Resolve Dead Navigation & CTA Routes
+### 1.2 Resolve Dead Navigation & CTA Routes
 - **Problem:** `src/app/` only has `page.tsx`, yet links in `src/config/site.ts`, `src/config/home.ts`, and `src/config/services.ts` point to `/about`, `/services`, `/services/workshops`, and `/contact` (all 404).
 - **Decision needed before coding:**
   - **Option A (Single-page site):** Add section IDs (`#about`, `#services`, `#testimonials`, `#gallery`, `#contact`), enable `scroll-smooth` on `<html>` (with `scroll-mt-24` on sections for the fixed header), and point internal links to anchors or WhatsApp.
   - **Option B (Multi-page site):** Create dedicated App Router pages for `/about`, `/services`, `/services/workshops`, and `/contact`.
 
-### 1.4 Clean Up Minor Visual Bugs
+### 1.3 Clean Up Minor Visual Bugs
 - **`src/components/sections/about.tsx`:** Decorative corner circles (`-right-6 -bottom-6`, `-top-6 -left-6`) sit inside an `overflow-hidden` wrapper and are clipped out of view. Move them outside the `overflow-hidden` image container (or remove them for a cleaner editorial frame).
 
 ---
@@ -70,27 +63,29 @@ If a two-column single-focus showcase is preferred: keep a **static** (no timer,
 
 ---
 
-## Phase 3: Gallery Section Redesign
+## Phase 3: Gallery Section Redesign & `/gallery` Page
 
-**Files:** `src/components/sections/gallery.tsx`, `src/config/gallery.ts`
+**Files:** `content-collections.ts`, `content/gallery/*.yaml`, `src/lib/gallery.ts`, `src/components/gallery-lightbox.tsx`, `src/components/sections/gallery.tsx`, `src/app/gallery/page.tsx`, `src/config/site.ts`
 
 ### Current Issues
 - `ref={emblaRef}` is only attached to the `lg:hidden` mobile thumbnail strip; desktop thumbnail clicks and autoplay call Embla methods on a hidden DOM node, while the main image isn't swipeable on mobile.
 - Adds a third auto-advancing timer + clashing yellow progress bar (`bg-yellow-500`).
-- Only 2 real practice/outreach photos exist (`/gallery/1.jpg` *Project Flower / AWWA*, `/gallery/2.jpg` *Corporate Wellness*); the other 3 duplicate `/backgrounds/1-3.jpg` already used in Hero and Services.
+- Flat hardcoded config (`src/config/gallery.ts`) doesn't scale as more workshop/event photos are added.
 
-### Recommended Layout: Editorial Bento Mosaic + Base UI Lightbox
-1. **Asymmetric Photo Grid:**
-   - Desktop: feature mosaic where real outreach photos (*Project Flower / AWWA*, *Corporate Wellness*) get prominent tiles (e.g., `col-span-2 row-span-2` lead tile + supporting tiles in a balanced 3- or 4-column grid).
-   - Mobile: clean 1- or 2-column stacked cards with crisp `aspect-[4/3]` framing.
-   - Keep captions clean and readable (subtle tag + title at bottom or beneath each photo, avoiding heavy text walls overlaid on faces).
-2. **Interactive Lightbox (Base UI `Dialog`):**
-   - Clicking any photo opens a centered Base UI `Dialog` lightbox displaying the full image, title, full story/description, image counter (`2 / 5`), and Previous/Next buttons + `ArrowLeft`/`ArrowRight` keyboard navigation.
-3. **Dependency Cleanup:**
-   - Once Gallery no longer relies on Embla, remove `embla-carousel-react` from `package.json`.
-
-### Alternative Option
-If the gallery is expected to grow to 10+ workshop/event photos: build a **native CSS scroll-snap filmstrip** (`overflow-x-auto snap-x snap-mandatory`) with `aspect-[4/3]` cards, captions below each photo, prev/next scroll buttons, and lightbox on click (still zero carousel dependencies).
+### Architecture: Content Collections + Homepage Bento Highlights + `/gallery` Page
+1. **Content Collections (`@content-collections/core`, `@content-collections/next`, `zod`):**
+   - Store one `.yaml` file per workshop/event/collection under `content/gallery/` (`parser: 'yaml'`), validated via Zod schema (`title`, `date`, optional `location`/`organization`/`category`, `description`, and `photos[]` with `src`, `alt`, optional `caption`, `featured`, `featuredOrder`).
+   - Single source of truth for both the homepage highlights and the full `/gallery` page; adding new events only requires adding images + one YAML file.
+2. **Homepage Editorial Bento Mosaic (`src/components/sections/gallery.tsx`):**
+   - Displays a curated subset of `featured: true` photos (flattened across events — no event grouping on `/`) in an asymmetric Bento mosaic on desktop and clean stacked/2-column cards on mobile.
+   - Includes a **"View Full Gallery"** CTA linking to `/gallery`.
+3. **Full Gallery Page (`src/app/gallery/page.tsx`) & Navigation:**
+   - Add `Gallery` (`/gallery`) to `siteConfig.links`.
+   - Group photos by workshop/event (newest first) with event header metadata (title, date, organization/location, description, photo count) and responsive photo grids.
+4. **Shared Interactive Lightbox (Base UI `Dialog`):**
+   - Clicking any photo on `/` or `/gallery` opens a centered Base UI `Dialog` lightbox displaying the full image, title/event context, caption/description, counter (`2 / 5`), and Previous/Next buttons + `ArrowLeft`/`ArrowRight` keyboard navigation.
+5. **Dependency Cleanup:**
+   - Remove `embla-carousel-react` from `package.json` and remove the legacy `src/config/gallery.ts`.
 
 ---
 

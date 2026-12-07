@@ -56,6 +56,10 @@ export const siteConfig = {
       href: '/#services',
     },
     {
+      name: 'Gallery',
+      href: '/gallery',
+    },
+    {
       name: 'Career Counseling (EduMilestones)',
       href: 'https://amantran.edumilestones.com/',
       external: true,

@@ -1,0 +1,35 @@
+title: Our Space
+date: '2024-06-01'
+category: Practice & Environment
+location: Delhi NCR
+description: >-
+  A calm, thoughtfully designed counseling setting built to foster privacy,
+  trust, and unhurried conversation during every session.
+order: 3
+photos:
+  - id: healing-space-1
+    src: /backgrounds/1.jpg
+    alt: Comfortable counseling room with natural lighting
+    title: Healing Environment
+    caption: >-
+      Our thoughtfully designed spaces create a safe, comfortable atmosphere
+      where clients feel at ease to share and grow.
+    featured: true
+    featuredOrder: 3
+  - id: therapy-session
+    src: /backgrounds/2.jpg
+    alt: Calm therapy space prepared for individual sessions
+    title: Personal Growth
+    caption: >-
+      One-on-one sessions focused on individual healing, self-discovery, and
+      building resilience for life's challenges.
+    featured: false
+  - id: peaceful-consultation
+    src: /backgrounds/3.jpg
+    alt: Peaceful consultation room setup
+    title: Safe Space
+    caption: >-
+      Every corner of our practice is designed to promote tranquility, trust,
+      and open communication.
+    featured: true
+    featuredOrder: 4

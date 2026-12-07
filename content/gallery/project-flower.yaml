@@ -1,0 +1,20 @@
+title: Project Flower
+date: '2025-02-01'
+category: Community Outreach
+organization: Army Wives Welfare Association (AWWA)
+location: Delhi NCR
+description: >-
+  Our mental health and emotional resilience initiative with the Army Wives
+  Welfare Association (AWWA), creating supportive spaces for army wives and
+  families.
+order: 1
+photos:
+  - id: project-flower-1
+    src: /gallery/1.jpg
+    alt: Project Flower mental health outreach session with AWWA
+    title: Project Flower
+    caption: >-
+      Our project with the Army Wives Welfare Association (AWWA) to support the
+      mental health of army wives.
+    featured: true
+    featuredOrder: 1
